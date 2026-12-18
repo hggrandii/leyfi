@@ -5,15 +5,17 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
 
     const mod = b.createModule(.{
+        .root_source_file = b.path("src/main.zig"),
         .optimize = optimize,
         .target = target,
-        .root_source_file = b.path("src/main.zig"),
     });
 
     const exe = b.addExecutable(.{
         .name = "leyfi",
         .root_module = mod,
     });
+
+    exe.root_module.linkFramework("CoreFoundation", .{});
 
     b.installArtifact(exe);
 
