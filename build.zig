@@ -16,6 +16,7 @@ pub fn build(b: *std.Build) void {
     });
 
     exe.root_module.linkFramework("CoreFoundation", .{});
+    exe.root_module.linkSystemLibrary("sqlite3", .{});
 
     b.installArtifact(exe);
 
